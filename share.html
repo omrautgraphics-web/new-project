@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send invitation</title>
+<style>
+:root{--wine:#6e1b38;--mauve:#86607a;--paper:#fbeff2;--line:#e8c9d2}
+@media (prefers-color-scheme:dark){:root{--wine:#f4c0d1;--mauve:#c9a3b4;--paper:#1c1216;--line:#4a2a36}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--paper);color:var(--wine);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.card{width:100%;max-width:400px;text-align:center}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}p{margin:0 0 20px;color:var(--mauve);font-size:14px}
+input{width:100%;padding:14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;margin-bottom:12px}
+button{width:100%;padding:14px;font-size:16px;border-radius:10px;border:0;cursor:pointer;margin-bottom:10px;font-weight:500}
+#wa{background:var(--wine);color:var(--paper)}#cp{background:transparent;color:var(--wine);border:1px solid var(--line)}
+#err{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:8px}#ok{font-size:13px;color:var(--mauve);min-height:18px}
+small{display:block;margin-top:24px;color:var(--mauve);font-size:12px;letter-spacing:.1em}
+</style></head><body>
+<div class="card">
+<h1>Radha &amp; Rohit</h1>
+<p>Guest che naav lihā, mag WhatsApp var pathva.</p>
+<input id="n" type="text" placeholder="Guest che naav, jase Amit Sharma" autocomplete="off">
+<div id="err"></div>
+<button id="wa" type="button">WhatsApp var pathva</button>
+<button id="cp" type="button">Link copy kara</button>
+<div id="ok"></div>
+<small>@OMRAUT GFX</small>
+</div>
+<script>
+var n=document.getElementById('n'),err=document.getElementById('err'),ok=document.getElementById('ok');
+function link(){var v=n.value.replace(/\s+/g,' ').trim().slice(0,40);if(!v){err.textContent='Aadhi guest che naav lihā.';return null;}err.textContent='';return new URL('./',location.href).href+'?to='+encodeURIComponent(v);}
+n.addEventListener('input',function(){err.textContent='';ok.textContent='';});
+document.getElementById('wa').onclick=function(){var l=link();if(!l)return;var v=n.value.trim();var t='Dear '+v+',\n\n💍 We\u2019re Getting Married! 💍\n\nRadha ❤️ Rohit\n\nWith hearts full of happiness, we invite you to celebrate our special day with us.\n\n✨ You\u2019re warmly invited!\nPlease open our e-invitation for all the details:\n'+l+'\n\nYour presence and blessings mean everything to us. 🥰';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');};
+document.getElementById('cp').onclick=function(){var l=link();if(!l)return;if(navigator.clipboard){navigator.clipboard.writeText(l).then(function(){ok.textContent='Link copy zala.';},function(){ok.textContent=l;});}else{ok.textContent=l;}};
+</script></body></html>
